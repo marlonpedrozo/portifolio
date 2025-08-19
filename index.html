@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Marlon Pedrozo</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="assets/img/Marlon_logo_icon.ico" type="image/x-icon">
+    <!-- CSS Personalizado -->
+    <style>
+        /* Tipografia */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: #2c2c2c;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #0d1b2a;
+            padding: 1rem 2rem;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            color: #ffffff !important;
+        }
+        .navbar-nav .nav-link {
+            color: #e0e0e0 !important;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #1b6ca8 !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            background-image: url('assets/img/banner-topo.png');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-align: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(13, 27, 42, 0.7);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        /* Seções */
+        .section-light {
+            background-color: #ffffff;
+            padding: 60px 0;
+        }
+        .section-dark {
+            background-color: #e9f1f7;
+            padding: 60px 0;
+        }
+
+        /* Projetos */
+        .projects-section {
+            background-color: #f0f4f8;
+            padding: 60px 0;
+        }
+        .project-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 6px 14px rgba(0,0,0,0.12);
+        }
+        .project-card img {
+            border-radius: 8px;
+            max-height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .project-card h3 {
+            font-size: 1.4rem;
+            color: #0d1b2a;
+            margin-top: 15px;
+        }
+        .project-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+        .project-card a {
+            color: #1b6ca8;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Títulos */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 40px;
+            font-size: 2.3rem;
+            color: #1b6ca8;
+            font-weight: 700;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background-color: #1b6ca8;
+            display: block;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Tecnologias */
+        .tech-icons i {
+            font-size: 3rem;
+            margin: 20px;
+            color: #1b6ca8;
+            transition: transform 0.3s, color 0.3s;
+        }
+        .tech-icons i:hover {
+            color: #0d1b2a;
+            transform: scale(1.2);
+        }
+        .tech-icons p {
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        /* Botões */
+        .btn-primary-custom {
+            background-color: #1b6ca8;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            transition: 0.3s;
+            font-weight: 600;
+            color: #fff;
+        }
+        .btn-primary-custom:hover {
+            background-color: #155a8a;
+            transform: translateY(-2px);
+        }
+
+        /* Sobre mim */
+        .about-me p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #444;
+        }
+        .social-icons a {
+            color: #1b6ca8;
+            font-size: 28px;
+            padding: 6px;
+            transition: color 0.3s;
+        }
+        .social-icons a:hover {
+            color: #0d1b2a;
+        }
+
+        /* Contato */
+        .contact-section {
+            background-color: #ffffff;
+            padding: 60px 0;
+        }
+        .contact-info {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0d1b2a;
+            color: #dcdcdc;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 400px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Marlon Pedrozo - Técnico em Informática <br> ADS / Developer</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Alternar navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="#index.html ">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">PROJETOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#certificados">CERTIFICADOS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">CONTATO</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">SOBRE MIM</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Novidades em Breve!</h1>
+            
+        </div>
+    </section>
+
+    <!-- Tecnologia -->
+    <section class="technology-section section-light">
+        <h2 class="section-title">Tecnologias</h2>
+        <div class="container">
+            <div class="row justify-content-center tech-icons">
+                <div class="col-6 col-md-2 text-center"><i class="fab fa-html5"></i><p>HTML5</p></div>
+                <div class="col-6 col-md-2 text-center"><i class="fab fa-css3-alt"></i><p>CSS3</p></div>
+                <div class="col-6 col-md-2 text-center"><i class="fab fa-js"></i><p>JavaScript</p></div>
+                <div class="col-6 col-md-2 text-center"><i class="fab fa-bootstrap"></i><p>Bootstrap</p></div>
+                <div class="col-6 col-md-2 text-center"><i class="fab fa-react"></i><p>React</p></div>
+                <div class="col-6 col-md-2 text-center"><i class="fab fa-node-js"></i><p>Node.js</p></div>
+                
+            </div>
+        </div>
+    </section>
+
+       <!--sobre mim-->
+       <section class="about-me" id="sobre">
+        <div class="container">
+          <div class="row align-items-center">
+            <!-- Imagem do lado esquerdo -->
+            <div class="col-md-4">
+              <img src="assets/img/marlon-img.png" alt="Foto sobre mim" class="img-fluid rounded-circle">
+            </div>
+            <!-- Descrição do lado direito -->
+            <div class="col-md-8">
+              <h2>Sobre Mim</h2>
+              <p>
+                Tenho 29 anos e sou marido e pai de uma menina de 4 anos,sou um profissional dedicado e em
+                transição de carreira, fui soldado do exército brasileiro por três anos e sete anos como vigilante na
+                segurança privada. Atualmente, estou buscando uma oportunidade para atuar na área de tecnologia e
+                inovação como programador. Apesar de ter recursos limitados, dedico-me intensamente aos estudos e
+                estou ansioso para contribuir com minhas habilidades em uma equipe no futuro próximo.
+                <div class="social-icons">
+                    <a href="https://www.linkedin.com/in/marlonpedrozo" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/marlonpedrozo" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://wa.me/997404170" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+              </p>
+            </div>
+          </div>
+        </div>
+      
+      </section>
+
+    <!-- Projetos em Andamento -->
+    <section class="projects-section" id="projects">
+        <h2 class="section-title">Projetos em Destaque</h2>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="assets/projects/TecBlog/assets/img/imagem2.jpg" alt="Projeto 1">
+                        <h3>Projeto Blog Técnico</h3>
+                        <p>Um blog criado para falar sobre as novidades na area da Tecnologia desenvolvido com Bootstrap.</p>
+                        <a href="assets/projects/TecBlog/assets/html/index.html" target="_blank" rel="noopener noreferrer">Ver mais...</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="assets/projects/unleash_the_archers.github.io/img/banner tour.jpg" alt="Projeto 2">
+                        <h3>Site para Banda de rock</h3>
+                        <p>Site com as informações sobre a banda, fotos, media , compra e venda de produtos. </p>
+                        <a href="https://marlonpedrozo.github.io/unleash_the_archers.github.io/" target="_blank" rel="noopener noreferrer">ver mais...</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="project-card">
+                        <img src="assets/projects/Museu Nacional/img/museu.png" alt="Projeto 3">
+                        <h3>Site do Museu nacional</h3>
+                        <p>Sites para exposição do museu nacional onde é possivel gendar visitas seção de fotos, video promocional do museu.</p>
+                        <a href="assets/projects/Museu Nacional/index.html" target="_blank" rel="noopener noreferrer">Ver mais...</a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Certificados -->
+  <!-- Certificados -->
+<section class="section-light" id="certificados">
+    <h2 class="section-title">Certificados Relevantes</h2>
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- Card 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100 text-center border-0 rounded-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-laptop-code fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Técnico em Informática</h5>
+                        <p class="card-text text-muted">Informatize</p>
+                        <a href="#" target="_blank" class="btn btn-primary-custom">Baixar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100 text-center border-0 rounded-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-globe fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Desenvolvimento Web</h5>
+                        <p class="card-text text-muted">DevMedia</p>
+                        <a href="assets/docs/Certificado-frontend-devmedia.pdf" target="_blank" class="btn btn-primary-custom">Baixar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100 text-center border-0 rounded-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-code fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Bootcamp Front-End</h5>
+                        <p class="card-text text-muted">Digital Innovation One</p>
+                        <a href="assets/docs/DIO - Certificado (BOOTCAMP Ifood).pdf" target="_blank" class="btn btn-primary-custom">Baixar</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100 text-center border-0 rounded-4">
+                    <div class="card-body">
+                        <i class="fa-solid fa-headset fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Treinamento em Suporte Técnico</h5>
+                        <p class="card-text text-muted">Udemy</p>
+                        <a href="assets/docs/Certificado (Suporte Tecnico).pdf" target="_blank" class="btn btn-primary-custom">Baixar</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+     <!-- Contato -->
+    <section class="contact-section" id="contato">
+        <h2 class="section-title">Vamos Conversar</h2>
+        <div class="container">
+            <p class="contact-info">
+                <i class="fa-solid fa-envelope"></i> Email: marlonpedrozofelix@gmail.com
+            </p>
+            
+            <form action="mailto:marlonpedrozofelix@gmail.com" method="POST" enctype="text/plain">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="message" class="form-label">Mensagem</label>
+                    <textarea class="form-control" id="message" name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enviar</button>
+            </form>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Marlon Pedrozo. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JavaScript do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
